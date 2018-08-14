@@ -19,5 +19,5 @@ Hyperion is aimed to be an improved version of Vdemo, by picking up the positive
 * Usage of screen ensures non-network reliant components will continue running on a remote host, after connection is lost 
 
 Current TODOs: 
-Choose a programming language
-Goals
+
+[Choose a programming language](/DavidPL1/Hyperion/issues/1)
