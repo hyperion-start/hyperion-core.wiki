@@ -2,13 +2,15 @@
 
 For a performance boost on starting/checking components.
 
-## Copy component structure and component creation from Vdemo
+## ~~Copy component structure and component creation from Vdemo~~
 
-This is a great feature, so why reinvent it?
+## Base component structure on TMuLE yaml configs
 
-## Start components in a screen session over ssh
+See [Come up with a useful yaml format](/DavidPL1/Hyperion/issues/4)
 
-Because this is one of the core-features of Vdemo and just makes sense.
+## Start components in ~~screen~~ tmux sessions over ssh (core feature)
+
+tmux is actively developed and provides features such as dynamic windows renaming.
 
 ## Dependency tree structure for components
 
@@ -24,8 +26,7 @@ This could also be taken into account to prevent systems to reach a to high load
 
 ## Component creation GUI
 
-A separate program dedicated to the creation of new components can be useful to set the provides and requires properties (requires could even get a choosing drop down).
-The low-level process should still trigger the component creation scripts based on the ones Vdemo uses.  
+A separate program dedicated to the creation of new components can be useful to set the provides and requires properties (requires could even get a choosing drop down).    
 
 ## Validation of setup configs
 
