@@ -6,5 +6,6 @@ tmux will handle launching the components on the target system in windows/panes,
 2) subprocess->tmux->ssh->tmux->component
 
 The next question is how the components will be monitored
-- check PIDs?
+- Check PIDs?
 - Check command
+  - Programs writing to /tmp/Hyperion/componentName-PID (launching/running) can be checked with a simple file exists/read file -> TODO: Write macro or guide to write such File
