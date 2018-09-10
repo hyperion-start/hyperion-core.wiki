@@ -23,6 +23,10 @@ Vdemo is currently used to start, monitor and stop components on our robot platf
 
 TMuLE does not provides all features planned for this project, but gives a good working base to build on, because it already works similar to what this project is aimed to achieve (and its code is uncluttered compared to Vdemo).  
 
-Current TODOs: 
+### Launchable System Structure
+An initial structure for the system components has been chosen: [YAML file format](/DavidPL1/Hyperion/wiki/YAML-File-Structures).
+(may be subject to change)
 
-[Come up with a useful yaml format](/DavidPL1/Hyperion/issues/4)
+
+### Current TODOs: 
+EMPTY
