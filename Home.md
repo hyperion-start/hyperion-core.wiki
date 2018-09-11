@@ -27,6 +27,7 @@ TMuLE does not provides all features planned for this project, but gives a good 
 An initial structure for the system components has been chosen: [YAML file format](/DavidPL1/Hyperion/wiki/YAML-File-Structures).
 (may be subject to change)
 
+Additionally an initial effort to model the [component lifecycle](/DavidPL1/Hyperion/wiki/Component-Lifecycle) has been made.
 
 ### Current TODOs: 
 EMPTY
