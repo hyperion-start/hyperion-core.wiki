@@ -1,9 +1,8 @@
 # Component Lifecycle
 
-tmux will handle launching the components on the target system in windows/panes, but if a component is run on a remote host, tmux needs to be invoked on the remote machine. How is still unclear. Currently I have the following two options in mind:
+tmux will handle launching the components on the target system in windows/panes, but if a component is run on a remote host, tmux needs to be invoked on the remote machine. For this purpose a new run mode has been added: the slave mode.
 
-1) subprocess->ssh->tmux->component
-2) libtmux server->ssh->tmux->component
+The idea is, that if you have a component configured to be running on a remote host, your local Hyperion instance will connect to the host and invoke Hyperion in slave mode, which will start the component in a window named after the component in a so called "slave-session" and create a logfile in the _/tmp/Hyperion/log_ directory. Monitoring will happen in a similar way over an ssh connection.
 
 The next question is how the components will be monitored
 - Check PIDs?
