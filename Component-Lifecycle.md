@@ -4,6 +4,8 @@ tmux will handle launching the components on the target system in windows/panes,
 
 The idea is, that if you have a component configured to be running on a remote host, your local Hyperion instance will connect to the host and invoke Hyperion in slave mode, which will start the component in a window named after the component in a so called "slave-session" and create a logfile in the _/tmp/Hyperion/log_ directory. Monitoring will happen in a similar way over an ssh connection.
 
+The config for a component being run on a remote host will be copied to the _/tmp_ directory of the target machine, making it unnecessary to have the component config on the target machine beforehand (making it impossible to be out of sync)
+
 The next question is how the components will be monitored
 - Check PIDs?
 - Check command
