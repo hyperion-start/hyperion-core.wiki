@@ -2,12 +2,6 @@
 
 For a performance boost on starting/checking components.
 
-## ~~Copy component structure and component creation from Vdemo~~
-
-## Base component structure on TMuLE yaml configs
-
-See [Come up with a useful yaml format](/DavidPL1/Hyperion/issues/4)
-
 ## Start components in ~~screen~~ tmux sessions over ssh (core feature)
 
 tmux is actively developed and provides features such as dynamic windows renaming.
@@ -31,3 +25,7 @@ A separate program dedicated to the creation of new components can be useful to 
 ## Validation of setup configs
 
 Showing a dependency graph (which would be a roadmap of the order in which processes will get started) can come in handy for validation. Also a warning if certain dependencies are not available anymore should be displayed.
+
+## Web Interface
+
+TMuLE like web interface resembling the control GUI
