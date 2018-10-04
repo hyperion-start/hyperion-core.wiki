@@ -32,7 +32,7 @@ depends:
   - ...
 host: host the component will run on
 ```
-The requires and provides arguments are optional.
+The depends argument is optional, but if provided always has to be a list (even with only one entry).
 
 # Group.yaml
 ```yaml
