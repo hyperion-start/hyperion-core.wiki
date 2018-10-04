@@ -35,13 +35,25 @@ hyperion --config components/top.yaml slave --kill
 
 When the optional kill argument is provided, the window belonging to the specified component is searched in the slave session and if found, a SIGINT signal is sent to the running program and after that the window is killed. 
 
-### Validation mode (NYI)
+### Validation mode
 
 ```
 hyperion --config systems/demo.yaml validate
 ```
 
-The validation mode is planned to validate the configuration of a system (especially useful for dependency management). The extent of this feature is still unclear, generating a tree structure image of the components depicting errors if present and also showing a result on the cli could be an option. 
+The validation mode parses the dependencies specified in the component configuration files and checks whether they are all met makes sure the directed dependency graph is acyclic (no circular dependencies) to check if starting all components with their dependencies is possible.
+Errors (unmet and circular dependencies) are displayed on the cli.
+If the configuration is valid, a list showing the order for a full system start is printed on the cli.
+ 
+```
+hyperion --config components/top.yaml validate --visual
+```
+
+by specifying the visual argument, the command will generate an image of the the dependency graph (highlighting errors). *Please note:* if a circular dependency error is detected, the graph will be incomplete because the algorithm won't be able to iterate through the remaining nodes!
+
+![Graph generated with the sample components](/DavidPL1/Hyperion/wiki/img/depgraph_1-102018.pdf)
+***Image:*** *Graph generated with the sample components (October 2018)*
+
 
 ### Editor mode (NYI)
 
