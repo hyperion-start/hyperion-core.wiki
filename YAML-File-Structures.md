@@ -27,8 +27,9 @@ name: Component name
 cmd:
   - start: start shell command
   - check: check shell command
-provides: providing dependency
-requires: required dependency
+depends:
+  - dependency1 (component name) 
+  - ...
 host: host the component will run on
 ```
 The requires and provides arguments are optional.
