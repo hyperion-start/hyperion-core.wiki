@@ -50,10 +50,11 @@ hyperion --config components/top.yaml validate --visual
 ```
 
 by specifying the visual argument, the command will generate an image of the the dependency graph (highlighting errors). *Please note:* if a circular dependency error is detected, the graph will be incomplete because the algorithm won't be able to iterate through the remaining nodes!
+<p align="center">
+  <img src="https://github.com/DavidPL1/Hyperion/wiki/img/depgraph_1-102018.png?raw=true" alt="Graph generated with the sample components (October 2018)"/>
+</p>
 
-![Graph generated with the sample components](/DavidPL1/Hyperion/wiki/img/depgraph_1-102018.pdf)
 ***Image:*** *Graph generated with the sample components (October 2018)*
-
 
 ### Editor mode (NYI)
 
