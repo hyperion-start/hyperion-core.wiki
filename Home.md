@@ -21,6 +21,8 @@ The run mode will initialize the configured system with the executing host as co
 ![Screenshot of the GUI prototype in September 2018](/DavidPL1/Hyperion/wiki/img/gui-prototype-092018.png)
 ***Image:*** *Screenshot of the current GUI prototype (September 2018)*
 
+Go to the [Control GUI](/DavidPL1/Hyperion/wiki/Control-GUI) page for detailed information about the GUI.
+
 ### Slave mode
 
 ```
