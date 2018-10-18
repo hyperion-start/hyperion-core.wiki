@@ -2,8 +2,9 @@
 
 The Control Center GUI is inspired by the vdemo GUI to ease a possible switch.  
 
-![Screenshot of the GUI prototype in September 2018](/DavidPL1/Hyperion/wiki/img/gui-prototype-092018.png)
-***Image:*** *Screenshot of the current GUI prototype (September 2018)*
+<img src="https://github.com/DavidPL1/Hyperion/wiki/img/gui-prototype-18102018.png" width="70%" height="70%" alt="Screenshot of the GUI prototype in October 18th 2018"/>
+
+***Image:*** *Screenshot of the current GUI prototype (October 18th 2018)*
 
 ## Short description of the current state  
 The main window consist of a tab widget. Each defined group in the config gets a single tab containing all its components.
@@ -21,11 +22,16 @@ The **logging** checkbox will toggle logging (before starting the component). Th
 
 The **view log** button will open a new xterm showing the log opened in less. This feature is not implemented yet. 
 
+### The host bar
+
+The host bar located on the lower border of the window holds information about the hosts of the current configuration: which hosts are needed and what is the connection status (darkred = no connection | green = connected). Also clicking on a hosts button (if the host can be reached) opens an xterm holding an ssh connection to the host. 
+
 ## Visual effects
 
 ### Color Codes
 
-![Screenshot of the GUI prototype in September 2018](/DavidPL1/Hyperion/wiki/img/gui-color-codes.png)
+<img src="https://github.com/DavidPL1/Hyperion/wiki/img/gui-color-codes.png" width="70%" height="70%" alt="Screenshot of the GUI prototype in September 2018"/>
+
 ***Image:*** *Screenshot of the current GUI prototype with color codes (October 2018)*
 
 **Green**: Component is running  
