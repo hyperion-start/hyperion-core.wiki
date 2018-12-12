@@ -4,7 +4,7 @@ Hyperion is an engine designed to launch and monitor user defined components usi
 Inspired by [vdemo](https://code.cor-lab.org/projects/vdemo) and [TMuLE](https://github.com/marc-hanheide/TMuLE) (see [vdemo and TMuLE assessment](/DavidPL1/Hyperion/wiki/vdemo-and-TMuLE-assessment))
 
 ## How does it work
-Hyperion (like TMuLE) is written in Python and utilizes the [tmux library for python](https://github.com/tmux-python/libtmux) to start components in detached sessions. For each host defined in the components a master session is created, in which each component will be started in a window.
+Hyperion (like TMuLE) is written in Python and utilizes the [tmux library for python](https://github.com/tmux-python/libtmux) to start components in detached sessions. For each host defined in the components a master session is created, in which each component will be started in a window. Components are managed by a main server that delegates commands to slave server instances on remote machines and forwards information to subscribed user interfaces.
 
 ## Installation
 This package strictly separates optional content from the core which reflects in the install options.
@@ -18,14 +18,14 @@ If you wish to use the PyQt gui, Qt4 for python has to be installed via a packag
 
 To make use of all optional features, run the install with ```pip install -e .[FULL]```. Note that to use the PyQt gui you still need to install the python-qt4 package manually.
 
-## Usage
+## Quick Guide
+(check out the [technical manual](/DavidPL1/Hyperion/wiki/Technical-Manual) for detailed information about how everything works on a lower level)
 
 Hyperion supports various modes:
 
-### Server mode [CORE] (WORK IN PROGRESS: See [#23](/DavidPL1/Hyperion/issues/23))
-
+### Server mode [CORE]
 ```
-usage: hyperion server [-h] [-p PORT]
+usage: hyperion server --config CONFIG [-h] [-p PORT]
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -33,12 +33,12 @@ optional arguments:
                         for clients. Default: 23081
 ```
 
-Server mode starts a component manager as master that listens for clients on the specified port (if none is given defaults to 23081). Clients can connect to the server to issue commands or request information from the manager. 
+Server mode starts a component manager as master that listens for clients on the specified port (if none is given defaults to 23081) and connects to remote machines starting slave instances. Clients can connect to the server to issue commands or request information from the manager. 
 
 ### Execute mode [CORE]
 
 ```
-usage: hyperion --config PATH_TO_CONFIG execute [-h] { -l | ([-C COMP [COMP ...]] ( -s | -k | -c | -L | -T))}
+usage: hyperion --config CONFIG execute [-h] { -l | ([-C COMP [COMP ...]] ( -s | -k | -c | -L | -T))}
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -54,7 +54,7 @@ optional arguments:
 
 The execute mode will initialize the configured system with the executing host as controlling instance. It offers to run a specific action for a single component or a list of components and exit.
 
-### UI mode (WORK IN PROGRESS: See [#23](/DavidPL1/Hyperion/issues/23))
+### UI mode (WORK IN PROGRESS)
 
 ```
 usage: hyperion ui [-h] [-p PORT] [-H HOST | --no-socket] [-x]
@@ -107,22 +107,18 @@ Maybe this feature will integrate the validation mode.
 
 ### Slave mode
 
-#### NOTE: THIS IS THE CURRENT STATE BUT IS TO BE CHANGED FUNDAMENTALLY (See [#24](/DavidPL1/Hyperion/issues/24))
-
 ```
-hyperion --config components/top.yaml slave
-```
+hyperion slave --config CONFIG [-h] -p PORT -H HOST
 
-The slave mode will search for an already running tmux slave session on the executing host and start one, if it's not found. Then only the specified component will be started a new window within the slave session. 
-
-```
-hyperion --config components/top.yaml slave --kill
+optional arguments:
+  -h, --help            show this help message and exit
+  -p PORT, --port PORT  specify port of the master server to connect to
+  -H HOST, --host HOST  specify master server hostname to connect to
 ```
 
-When the optional kill argument is provided, the window belonging to the specified component is searched in the slave session and if found, a SIGINT signal is sent to the running program and after that the window is killed.
+The slave mode launches a limited version of a manager server which immediately connects to a master server on the given host at the given port. It features starting, stopping and checking local components and will forward monitoring events and check results to the master server. Note that the slave mode is not intended to by started by hand, but by a master server. 
 
 ## Restrictions/Requirements
 tmux >= 1.8 is required to handle libtmux's calls.  
-Component can't be named 'master_node' or 'main'.  
-Components are identified by their names, thus no system can have two or more components with the same name even if they are run on separate hosts (will be taken care of in [#25](/DavidPL1/Hyperion/issues/25)).
+system config names are not allowed to contain a space!
 
