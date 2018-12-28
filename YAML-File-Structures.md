@@ -131,7 +131,7 @@ host: ${robot_pc}
 name: bringup
 cmd: !include cores/example_core.yaml
 depends:
-  - roscore@${robot_pc}
+  - sim-ros-bridge@${robot_pc}
 host: ${robot_pc}
 ```
 ***Note:*** The host they run on is defined by the same environment variable, but depending on the custom environment this could evaluate to different values on different hosts.
