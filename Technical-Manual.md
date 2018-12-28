@@ -42,8 +42,19 @@ Exemplary flow of communication:
 - Socket clients use a ssh ControlMaster connection to forward ports
 - The control master binds its socket servers to loopback, forcing clients to use ssh port forwarding (ensures encrypted communication and authenticated users only)
 
+## Configuration
+
+For a guide on how to write configurations visit [[Configuring with YAML|YAML-File-Structures]].
+
+The configuration is mandatory for the server, slave, standalone and validation modes.  
+On the server the configuration is parsed after sourcing the custom environment file, if it was provided. The parser preprocessing consists of resolving hostnames given as environment variables and appending a component id to each component definition consisting of `COMPONENT_NAME@COMPONENT_HOST`. While parsing it will detect circular or missing dependencies end exit with an error status.  
+On successful preprocessing the host dumps the config as single file in a tmp directory, from where it will be copied to all connected slave machines (into a slave specific tmp directory) via sftp.
+
+A slave will not preprocess a configuration, because it assumes, this was already done by the master server. ***Note:*** Because of this behaivor it is required to have hostnames declared consistently across all involved hosts for the program to run as intended.    
+
+Validation mode preprocesses the configuration like the server mode does, but without the dumping and copying part.
+More precisely the server mode uses the functionality provided by validation mode. The only difference between the two is that if visual validation was selected the process will always terminate after a dependency graph has been generated, even if missing dependency errors or circular dependencies are encountered.
 
 # TODO
-- Configuration
 - Monitoring
 - logging structure
