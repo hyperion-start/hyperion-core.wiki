@@ -90,10 +90,16 @@ If the configuration is valid, a list showing the order for a full system start 
  
 By specifying the visual argument, the command will generate an image of the the dependency graph (highlighting errors). *Please note:* if a circular dependency error is detected, the graph will be incomplete because the algorithm won't be able to iterate through the remaining nodes!
 <p align="center">
-  <img src="https://github.com/DavidPL1/Hyperion/wiki/img/depgraph_1-102018.png?raw=true" alt="Graph generated with the sample components (October 2018)"/>
+  <img src="https://github.com/DavidPL1/Hyperion/wiki/img/depgraph_1-122018.png?raw=true" alt="Graph generated with the sample components with missing dependency error (December 2018)"/>
 </p>
 
-***Image:*** *Graph generated with the sample components (October 2018)*
+***Image:*** *Graph generated with the sample components with missing dependency error (December 2018)*
+
+<p align="center">
+  <img src="https://github.com/DavidPL1/Hyperion/wiki/img/depgraph_2-122018.png?raw=true" alt="Graph generated from intermediate scale robotic simulation system (December 2018)"/>
+</p>
+
+***Image:*** *Graph generated from intermediate scale robotic simulation system (December 2018)*
 
 ### Editor mode (NIY)
 
