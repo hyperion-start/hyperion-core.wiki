@@ -1,3 +1,4 @@
+# DEPRECATED AND CURRENTLY NOT FUNCTIONAL!
 # The Control Center GUI
 
 The Control Center GUI is inspired by the vdemo GUI to ease a possible switch.  
