@@ -107,8 +107,8 @@ hyperion --config systems/demo.yaml edit
 ```
 
 The editor mode is planned to provide an editor GUI to create and edit components, groups and systems.
-The main idea is, to prevent misconfiguration by wrong by syntax errors in the configuration files and to help configure run dependencies ([see dependency feature](/DavidPL1/Hyperion/wiki/features)).
-Maybe this feature will integrate the validation mode.
+The main idea is, to prevent misconfiguration by syntax errors in the configuration files and to help configure dependencies.
+This feature will use the validation mode.
 
 ### Slave mode
 
