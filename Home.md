@@ -19,7 +19,6 @@ If you wish to use the PyQt gui, Qt4 for python has to be installed via a packag
 To make use of all optional features, run the install with ```pip install -e .[FULL]```. Note that to use the PyQt gui you still need to install the python-qt4 package manually.
 
 ## Quick Guide
-(check out the [technical manual](/DavidPL1/Hyperion/wiki/Technical-Manual) for detailed information about how everything works on a lower level)
 
 Hyperion supports various modes:
 
