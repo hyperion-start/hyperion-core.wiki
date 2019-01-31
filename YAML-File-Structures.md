@@ -16,7 +16,11 @@ groups:
 ```
 The above example describes a system named `Example-config` with a custom environment file `example_env.sh` at a relative path. It contains only one component group named `Example Group 1` which holds a single component named `xclock` to be run on a host referenced by hostname `example-host-1`. On start the component will run the shell command `xclock` and the check command of the component searches for a xclock process piping the output to /dev/null. 
 
-The mandatory fields of a ***system configuration*** are the name and a list of groups holding at least one group that contains a single component. The only optional field is the `env` entry, that holds the path to a custom environment file (both relative to the system file or absolute path will work) which is sourced before component commands and for parsing environment variables in the configuration.
+The mandatory fields of a ***system configuration*** are the name and a list of groups holding at least one group that contains a single component. The optional field are the following ones:
+- the `env` entry: holds the path to a custom environment file (both relative to the system file or absolute path will work) which is sourced before component commands and for parsing environment variables in the configuration.
+- the 'shell_path' entry: used to specify the shell executable by path. If none is given defaults to `/bin/bash`.
+- the `verbose_checks` entry: Sets the Boolean value for verbose checks. If verbose checks are enabled, output of custom check commands is logged. Defaults to False.
+- the 'exclude' entry: holds a list of tags. All components tagged with a tag contained in the exclude list will be ignored when components are loaded. 
 
 A ***component group*** consists of a (preferably short) name and a list of components. It has no optional fields yet.
 
@@ -29,6 +33,8 @@ You only need to use `${your_env_var}` and the parser will replace it with the v
 Multiline commands are also supported by the yaml format, you only have to use [folding style](https://yaml.org/spec/1.2/spec.html#id2796251) or [literal style](https://yaml.org/spec/1.2/spec.html#id2795688).
 
 An optional top-level field of a component is `wait`. It defines the time in seconds to wait after a component start for a successful component check until it is considered to have failed (note that a component start will return as soon as it receives a successful check status ***or*** the component wait time is reached). The default value used for wait is defined in [config.py](https://github.com/DavidPL1/Hyperion/blob/9cf1af0a27e227d416cd32024bfe6159e6516aea/hyperion/lib/util/config.py#L53) (currently 3 seconds).
+
+***Tagging components*** is possible with the `tags` field. It holds a list of tags associated with the component. Tagging components at this point only affects behavior in combination with the `exclude` feature for system configurations.
 
 To model ***dependencies between components*** two optional fields are at hand: `provides` and `requires` (since 2.0.0-alpha): The `provides` field lists a set of virtual resources that are provided by the component, while `requires` field: lists a set of virtual resources that are required for the component to be run. For a configuration to be valid, the set of all combined requires has to be a subset of all combined provides entries.
 Two components are allowed to provide the same resource, if this is the case they both are direct dependencies of the requiring component. This can be used in combination with the exclude tags feature in order to make dynamic configurations that apply to different usecases (simulation, real robot, ...) and only need a change on the top-level system config to switch between them.
