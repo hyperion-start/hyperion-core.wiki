@@ -51,8 +51,15 @@ cmd:
       This is a literal style multiline
       check shell command
       If this does not work, check the indentation levels
-depends:
-  - dependency1 (component id) 
+tags:
+  - tag1
+  - tag2
+  - ...
+requires:
+  - dependency1  
+  - ...
+provides:
+  - base_system
   - ...
 wait: N seconds 
 noauto: This value is not necessary
@@ -61,7 +68,10 @@ host: hostname or ${env_var}
 
 ***ATTENTION***  
 > Tee is used to redirect the stdout and stderr of a component process to a log file, which causes to change the buffering mode of the filedescriptors, thus if buffering is not specified by the executed command, the output will not be buffered by line. This also changes the buffering on the tty (output is only shown after the process finished running) which is bad if you want to keep track of a components state by taking a look at the stdout at runtime. This can be circumvented by adding ```stdbuf -oL -eL``` in front of your (last) start command (this will enforce linebuffering for stdout and stderr). This command is included in GNU coreutils so it is preinstalled on almost any linux machine.  
-(Issue #38 tackles this problem)
+(Issue [#38](/DavidPL1/Hyperion/issues/38) tackles this problem)
+
+
+> Currently checks are run via the subprocess module, which is an easy to use interface for creating shells and sending commands to them. Since aliases are only enabled in interactive shells and the process of spawning an interactive shell for every arbitrary shell is not that simple, aliases can not be used in check commands. For more information about this visit issue [#40](/DavidPL1/Hyperion/issues/40)
 
 ***ATTENTION***
 
