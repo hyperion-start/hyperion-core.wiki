@@ -1,5 +1,9 @@
-## What is Hyperion
+# About this Wiki
+Hello and welcome to the hyperion project. First of all: thanks for visiting this page, I hope you'll find what you are looking for. But if you don't, mind that this is a one-man project (at least at the time I am writing this) and I am trying my best to document everything, but some parts may be incomplete, deprecated or missing and I am sorry for that but that's all I can offer for now.
 
+If you have questions or want to contribute feel free to contact me, I am happy for every useful feedback and every interesting idea.
+
+## What is Hyperion
 Hyperion is an engine designed to launch and monitor user defined components using YAML configuration files.  
 Inspired by [vdemo](https://code.cor-lab.org/projects/vdemo) and [TMuLE](https://github.com/marc-hanheide/TMuLE) (see [vdemo and TMuLE assessment](/DavidPL1/Hyperion/wiki/vdemo-and-TMuLE-assessment))
 
