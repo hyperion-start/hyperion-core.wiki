@@ -39,6 +39,9 @@ An optional top-level field of a component is `wait`. It defines the time in sec
 To model ***dependencies between components*** two optional fields are at hand: `provides` and `requires` (since 2.0.0-alpha): The `provides` field lists a set of virtual resources that are provided by the component, while `requires` field: lists a set of virtual resources that are required for the component to be run. For a configuration to be valid, the set of all combined requires has to be a subset of all combined provides entries.
 Two components are allowed to provide the same resource, if this is the case they both are direct dependencies of the requiring component. This can be used in combination with the exclude tags feature in order to make dynamic configurations that apply to different usecases (simulation, real robot, ...) and only need a change on the top-level system config to switch between them.
 
+The yet unreleased followup version of 2.1.0 introduced `optional-requires`, a configuration field for a component that holds a list of optional requirements. Components providing those will be listed as dependency of said component and if no component at all provides a specified optional requirement, the requirement is ignored.  
+This allows to model a consistent hierarchy of dependencies that does not break if some components in between may be excluded using the exclude components feature.
+
 The last optional field `noauto` was added in 5712297. It marks the component to never start unless it specifically is instructed by the user to do so. This can be used for tool components that are not necessary for a system to run, but still are handy to have in the user interface for occasional quick access (teleoperation, sim control, ...). To mark a component with `noauto` you simply have to add the field to the file. A value is not required but adding some symbolic value (like True) could enhance clarity of what is happening there.  
 ***Note:*** It is highly discouraged to make any component dependent on a component marked with `noauto`, because it will mess up the startup process (especially if the dependent component is not marked with `noauto`: the `start_all` procedure cannot be successful in that case!)  
 
@@ -61,6 +64,8 @@ requires:
 provides:
   - base_system
   - ...
+optional-requires:
+  - something_optional
 wait: N seconds 
 noauto: This value is not necessary
 host: hostname or ${env_var}
