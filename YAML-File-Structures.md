@@ -16,11 +16,15 @@ groups:
 ```
 The above example describes a system named `Example-config` with a custom environment file `example_env.sh` at a relative path. It contains only one component group named `Example Group 1` which holds a single component named `xclock` to be run on a host referenced by hostname `example-host-1`. On start the component will run the shell command `xclock` and the check command of the component searches for a xclock process piping the output to /dev/null. 
 
-The mandatory fields of a ***system configuration*** are the name and a list of groups holding at least one group that contains a single component. The optional field are the following ones:
+The mandatory fields of a ***system configuration*** are the name and a list of groups holding at least one group that contains a single component. The optional field are the following:
 - the `env` entry: holds the path to a custom environment file (both relative to the system file or absolute path will work) which is sourced before component commands and for parsing environment variables in the configuration.
-- the 'shell_path' entry: used to specify the shell executable by path. If none is given defaults to `/bin/bash`.
+- the `shell_path` entry: used to specify the shell executable by path. If none is given defaults to `/bin/bash`.
 - the `verbose_checks` entry: Sets the Boolean value for verbose checks. If verbose checks are enabled, output of custom check commands is logged. Defaults to False.
-- the 'exclude' entry: holds a list of tags. All components tagged with a tag contained in the exclude list will be ignored when components are loaded. 
+- the `exclude` entry: holds a list of tags. All components tagged with a tag contained in the exclude list will be ignored when components are loaded. 
+- the `monitoring_rate` entry: Defines at which rate component and host availability checks are performed. This defaults to 1Hz.
+- the `local_monitor` and `remote_monitor` entries: Can be used to enable/disable local/remote stat monitoring (average load, cpu and memory usage). These options are currently enabled by default.
+- the `local_stat_rate` and `remote_stat_rate` entries: Can be used to specify the rate at which local/remote stats are being monitored. Both default to 1Hz
+
 
 A ***component group*** consists of a (preferably short) name and a list of components. It has no optional fields yet.
 
