@@ -5,7 +5,7 @@ If you have questions or want to contribute feel free to contact me, I am happy 
 
 ## What is Hyperion
 Hyperion is an engine designed to launch and monitor user defined components using YAML configuration files.  
-Inspired by [vdemo](https://code.cor-lab.org/projects/vdemo) and [TMuLE](https://github.com/marc-hanheide/TMuLE) (see [vdemo and TMuLE assessment](/DavidPL1/Hyperion/wiki/vdemo-and-TMuLE-assessment))
+Inspired by [vdemo](https://code.cor-lab.org/projects/vdemo) and [TMuLE](https://github.com/marc-hanheide/TMuLE) (see [vdemo and TMuLE assessment](/hyperion-start/hyperion-core/wiki/vdemo-and-TMuLE-assessment))
 
 ## How does it work
 Hyperion (like TMuLE) is written in Python and utilizes the [tmux library for python](https://github.com/tmux-python/libtmux) to start components in detached sessions. For each host defined in the components a master session is created, in which each component will be started in a window. Components are managed by a main server that delegates commands to slave server instances on remote machines and forwards information to subscribed user interfaces.
@@ -74,8 +74,8 @@ optional arguments:
 
 UI mode starts a user interface (PyQt or interactive cli) which either connects to a running hyperion backend or if started in standalone mode runs its own backend. Note that the backend created by standalone mode will terminate when the ui is exited and unlike a backend started by server mode, it will not accept connections from other uis. 
 
-Visit [Control GUI](/DavidPL1/Hyperion/wiki/Control-GUI) for detailed information about the GUI.  
-Visit [Interactive CLI](/DavidPL1/Hyperion/wiki/Interactive-CLI-Mode) for detailed information about the interactive cli. 
+Visit [Control GUI](/hyperion-start/hyperion-core/wiki/Control-GUI) for detailed information about the GUI.  
+Visit [Interactive CLI](/hyperion-start/hyperion-core/wiki/Interactive-CLI-Mode) for detailed information about the interactive cli. 
 
 ### Validation mode
 
@@ -93,13 +93,13 @@ If the configuration is valid, a list showing the order for a full system start 
  
 By specifying the visual argument, the command will generate an image of the the dependency graph (highlighting errors). *Please note:* if a circular dependency error is detected, the graph will be incomplete because the algorithm won't be able to iterate through the remaining nodes!
 <p align="center">
-  <img src="https://github.com/DavidPL1/Hyperion/wiki/img/depgraph_1-122018.png?raw=true" alt="Graph generated with the sample components with missing dependency error (December 2018)"/>
+  <img src="https://github.com/hyperion-start/hyperion-core/wiki/img/depgraph_1-122018.png?raw=true" alt="Graph generated with the sample components with missing dependency error (December 2018)"/>
 </p>
 
 ***Image:*** *Graph generated with the sample components with missing dependency error (December 2018)*
 
 <p align="center">
-  <img src="https://github.com/DavidPL1/Hyperion/wiki/img/depgraph_2-122018.png?raw=true" alt="Graph generated from intermediate scale robotic simulation system (December 2018)"/>
+  <img src="https://github.com/hyperion-start/hyperion-core/wiki/img/depgraph_2-122018.png?raw=true" alt="Graph generated from intermediate scale robotic simulation system (December 2018)"/>
 </p>
 
 ***Image:*** *Graph generated from intermediate scale robotic simulation system (December 2018)*
